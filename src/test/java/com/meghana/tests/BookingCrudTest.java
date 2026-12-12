@@ -18,7 +18,7 @@ public class BookingCrudTest extends BaseTest {
 
     @Test
     public void getAllBookingsReturnsList() {
-        given().accept(ContentType.JSON)
+        given().accept("application/json")
                 .when().get("/booking")
                 .then().statusCode(200)
                 .body("size()", greaterThan(0));
@@ -26,7 +26,7 @@ public class BookingCrudTest extends BaseTest {
 
     @Test
     public void createBookingReturnsSavedData() {
-        given().contentType(ContentType.JSON).accept(ContentType.JSON)
+        given().contentType(ContentType.JSON).accept("application/json")
                 .body(bookingBody("Ravi", 2000))
                 .when().post("/booking")
                 .then().statusCode(200)
@@ -40,7 +40,7 @@ public class BookingCrudTest extends BaseTest {
     public void getBookingByIdReturnsCorrectBooking() {
         int id = createBooking();
 
-        given().accept(ContentType.JSON).pathParam("id", id)
+        given().accept("application/json").pathParam("id", id)
                 .when().get("/booking/{id}")
                 .then().statusCode(200)
                 .body("firstname", equalTo("Asha"))
@@ -51,7 +51,7 @@ public class BookingCrudTest extends BaseTest {
     public void updateBookingWithPut() {
         int id = createBooking();
 
-        given().contentType(ContentType.JSON).accept(ContentType.JSON)
+        given().contentType(ContentType.JSON).accept("application/json")
                 .cookie("token", getToken())
                 .body(bookingBody("Kiran", 2500))
                 .when().put("/booking/" + id)
@@ -64,7 +64,7 @@ public class BookingCrudTest extends BaseTest {
     public void partialUpdateWithPatch() {
         int id = createBooking();
 
-        given().contentType(ContentType.JSON).accept(ContentType.JSON)
+        given().contentType(ContentType.JSON).accept("application/json")
                 .cookie("token", getToken())
                 .body(Map.of("firstname", "Neha"))
                 .when().patch("/booking/" + id)
@@ -81,7 +81,7 @@ public class BookingCrudTest extends BaseTest {
                 .when().delete("/booking/" + id)
                 .then().statusCode(201); // this API returns 201 for delete
 
-        given().accept(ContentType.JSON)
+        given().accept("application/json")
                 .when().get("/booking/" + id)
                 .then().statusCode(404);
     }

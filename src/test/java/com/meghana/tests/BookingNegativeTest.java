@@ -13,7 +13,7 @@ public class BookingNegativeTest extends BaseTest {
 
     @Test
     public void unknownBookingReturns404() {
-        given().accept(ContentType.JSON)
+        given().accept("application/json")
                 .when().get("/booking/999999999")
                 .then().statusCode(404);
     }
@@ -32,7 +32,7 @@ public class BookingNegativeTest extends BaseTest {
     public void updateWithoutTokenIsForbidden() {
         int id = createBooking();
 
-        given().contentType(ContentType.JSON).accept(ContentType.JSON)
+        given().contentType(ContentType.JSON).accept("application/json")
                 .body(bookingBody("Intruder", 1))
                 .when().put("/booking/" + id)
                 .then().statusCode(403);
@@ -48,7 +48,7 @@ public class BookingNegativeTest extends BaseTest {
     @Test
     public void createWithMissingFieldsFails() {
         // Known weakness of this API: it returns 500, though 400 would be correct
-        given().contentType(ContentType.JSON).accept(ContentType.JSON)
+        given().contentType(ContentType.JSON).accept("application/json")
                 .body(Map.of("firstname", "OnlyName"))
                 .when().post("/booking")
                 .then().statusCode(500);

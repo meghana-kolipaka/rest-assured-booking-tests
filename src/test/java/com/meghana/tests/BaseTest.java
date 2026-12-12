@@ -31,7 +31,7 @@ public class BaseTest {
     protected int createBooking() {
         return given()
                 .contentType(ContentType.JSON)
-                .accept(ContentType.JSON)
+                .accept("application/json")
                 .body(bookingBody("Asha", 1500))
                 .when().post("/booking")
                 .then().statusCode(200)
