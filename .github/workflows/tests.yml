@@ -12,4 +12,8 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
+      - name: Use Maven mirror
+        run: |
+          mkdir -p ~/.m2
+          echo '<settings><mirrors><mirror><id>google</id><mirrorOf>central</mirrorOf><url>https://maven-central.storage-download.googleapis.com/maven2/</url></mirror></mirrors></settings>' > ~/.m2/settings.xml
       - run: mvn -B test
